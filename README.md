@@ -11,4 +11,4 @@ A full-stack app built with React, Node.js and Express.
 - Open Card button with balloon animation
 - Theme selector (Pink, Blue, Green)
 - Save, view and delete cards using a REST API
-- Responsive for desktop and mobile
+- Responsive for desktop and mobile 
