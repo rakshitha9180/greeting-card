@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greeting Card Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="editor" class="panel">
+    <h2>Create Your Card 💌</h2>
+    <label>Occasion
+      <select id="occasion">
+        <option value="birthday">Birthday 🎂</option>
+        <option value="wedding">Wedding 💍</option>
+        <option value="festival">Festival 🪔</option>
+        <option value="anniversary">Anniversary ❤️</option>
+        <option value="thanks">Thank You 🙏</option>
+      </select>
+    </label>
+    <label>To (their name)
+      <input id="to" placeholder="e.g. Priya">
+    </label>
+    <label>From (your name)
+      <input id="from" placeholder="e.g. Rakshitha">
+    </label>
+    <label>Message (edit as you like)
+      <textarea id="message" rows="4"></textarea>
+    </label>
+    <button id="create">Create Card ✨</button>
+  </div>
+
+  <div id="viewer" class="hidden">
+    <div class="scene" id="scene">
+      <div class="card">
+        <div class="face front">
+          <div class="emoji" id="fEmoji"></div>
+          <h1 id="fTitle"></h1>
+          <h2 id="fName"></h2>
+          <p>Tap the card to open</p>
+        </div>
+        <div class="face back">
+          <h2 id="bTo"></h2>
+          <p id="bMsg" class="msg"></p>
+          <p id="bFrom" class="sign"></p>
+          <button id="celebrate">Celebrate 🎉</button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="edit">✏️ Edit</button>
+      <button id="share">🔗 Copy Link</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

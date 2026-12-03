@@ -1,0 +1,82 @@
+:root {
+  --bg1: #ffecd2;
+  --bg2: #fcb69f;
+  --front: #ff6b6b;
+  --accent: #ff6b6b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  font-family: Arial, sans-serif;
+  transition: background .5s;
+}
+.hidden { display: none !important; }
+
+.panel {
+  background: white;
+  width: 100%;
+  max-width: 360px;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+.panel h2 { margin-top: 0; text-align: center; }
+label { display: block; margin-bottom: 14px; font-size: 14px; color: #444; }
+input, select, textarea {
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+.panel button { width: 100%; }
+
+.scene { perspective: 1000px; cursor: pointer; }
+.card {
+  position: relative;
+  width: 300px;
+  height: 420px;
+  transform-style: preserve-3d;
+  transition: transform .8s;
+}
+.scene.open .card { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.front { background: var(--front); color: white; }
+.front .emoji { font-size: 70px; }
+.front h1 { margin: 10px 0 5px; }
+.front h2 { margin: 0 0 20px; font-weight: normal; }
+.back { background: white; transform: rotateY(180deg); }
+.msg { overflow-y: auto; max-height: 180px; white-space: pre-wrap; }
+.sign { font-style: italic; margin: 10px 0 15px; }
+
+.actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+.actions button { background: white; color: #333; }
